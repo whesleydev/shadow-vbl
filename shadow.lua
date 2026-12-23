@@ -71,7 +71,7 @@ end)
 -- LEPO HUB Volleyball Legends - v1.5
 -- Primeira Library: https://raw.githubusercontent.com/lekos2/LepoHubUI/refs/heads/main/LepoUInova.txt
 
-local Lib = loadstring(game:HttpGet("https://raw.githubusercontent.com/whesleydev/shadow-vbl/main/lepoui.lua"))()
+local Lib = loadstring(game:HttpGet("https://raw.githubusercontent.com/whesleydev/shadow-vbl/main/lepoui.lua?v=2"))()
 
 local Window = Lib:CreateWindow({
     Title = "SHADOW",
