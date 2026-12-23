@@ -2213,7 +2213,7 @@ t7.CreateWindow = function(p53, p54)
 			local Camera = v35("Camera", {}, ViewportFrame)
 
 			ViewportFrame.CurrentCamera = Camera; ViewportFrame.Visible = false
-                        pcall(function() local _av = v35("ImageLabel", { Size = UDim2.new(1, -24, 1, -70), Position = UDim2.fromOffset(12, 16), BackgroundTransparency = 1, Image = "rbxthumb://type=AvatarBust&id="..tostring(LocalPlayer.UserId).."&w=420&h=420", ScaleType = Enum.ScaleType.Fit, ZIndex = 4 }, Frame26); v40(_av, 12) end)
+                        pcall(function() local _av = v35("ImageLabel", { Size = UDim2.new(1, -24, 1, -70), Position = UDim2.fromOffset(12, 16), BackgroundTransparency = 1, Image = "rbxthumb://type=Avatar&id="..tostring(LocalPlayer.UserId).."&w=420&h=420", ScaleType = Enum.ScaleType.Fit, ZIndex = 4 }, Frame26); v40(_av, 12) end)
 			Camera.FieldOfView = 35
 
 			local accent
