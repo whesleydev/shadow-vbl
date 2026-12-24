@@ -5883,7 +5883,7 @@ t7.CreateWindow = function(p53, p54)
 			end
 			t28.AddColor = t28.AddColorPicker
 			t28.AddButton = function(p153, p154)
-				local v739 = p154 or {}
+				local v739 = p154 or {} ; pcall(function() if _G.LUNAR and _G.LUNAR.buttons and v739.Title and v739.Callback then _G.LUNAR.buttons[v739.Title]=v739.Callback end end)
 				local v740 = v739.Variant == "ghost"
 				local v741, v742 = v548(v739, 118)
 				local v743 = v35
