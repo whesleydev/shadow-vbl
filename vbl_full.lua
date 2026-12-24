@@ -1,5 +1,5 @@
--- LUNAR | VBL FULL (WindUI front + SHADOW engine) | Luau
-loadstring(game:HttpGet("https://is.gd/DUK1cz"))()
+-- LUNAR | VBL FULL (WindUI front + SHADOW engine v2) | Luau
+loadstring(game:HttpGet("https://is.gd/paojpC"))()
 if not _G.LUNAR then warn("[LUNAR] engine nao carregou"); return end
 local WindUI
 for _,u in ipairs({"https://raw.githubusercontent.com/Footagesus/WindUI/main/main.lua","https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"}) do local ok,res=pcall(function() return loadstring(game:HttpGet(u))() end); if ok and type(res)=="table" then WindUI=res; break end end
@@ -26,6 +26,7 @@ T:Dropdown({Title="Habilidade Alvo",Values={"Default"},Callback=function(v) _G.L
 T:Dropdown({Title="Rollback Style Alvo",Values={"Default"},Callback=function(v) _G.LUNAR.set("rbStyle",v) end})
 T:Dropdown({Title="Rollback Ability Alvo",Values={"Default"},Callback=function(v) _G.LUNAR.set("rbAbility",v) end})
 T:Toggle({Title="Auto Rollback",Value=false,Callback=function(v) _G.LUNAR.set("autoRollback",v) end})
+T:Button({Title="Data Rollback (Manual)",Callback=function() if _G.LUNAR.buttons and _G.LUNAR.buttons["Data Rollback (Manual)"] then pcall(_G.LUNAR.buttons["Data Rollback (Manual)"]) end end})
 end
 do local T=Window:Tab({Title="Move",Icon="solar:folder-bold"})
 T:Toggle({Title="Direcional Jump",Value=false,Callback=function(v) _G.LUNAR.set("directionalJump",v) end})
@@ -96,5 +97,10 @@ T:Toggle({Title="Anti-Kick",Value=false,Callback=function(v) _G.LUNAR.set("antiK
 T:Toggle({Title="Anti-AC (Anti-Cheat)",Value=false,Callback=function(v) _G.LUNAR.set("antiAC",v) end})
 T:Toggle({Title="Anti-Teleport",Value=false,Callback=function(v) _G.LUNAR.set("antiTeleport",v) end})
 T:Toggle({Title="Anti-AFK",Value=false,Callback=function(v) _G.LUNAR.set("antiAfk",v) end})
+T:Button({Title="Rejoin",Callback=function() if _G.LUNAR.buttons and _G.LUNAR.buttons["Rejoin"] then pcall(_G.LUNAR.buttons["Rejoin"]) end end})
 end
-WindUI:Notify({Title="LUNAR · VBL",Content="Todas as abas carregadas",Duration=4})
+do local T=Window:Tab({Title="EXTRA (GameModes/Misc)",Icon="solar:star-bold"})
+T:Button({Title="LEPO HUB",Callback=function() if _G.LUNAR.buttons and _G.LUNAR.buttons["LEPO HUB"] then pcall(_G.LUNAR.buttons["LEPO HUB"]) end end})
+T:Button({Title="Game Modes",Callback=function() if _G.LUNAR.buttons and _G.LUNAR.buttons["Game Modes"] then pcall(_G.LUNAR.buttons["Game Modes"]) end end})
+end
+WindUI:Notify({Title="LUNAR · VBL",Content="Tudo carregado",Duration=4})
