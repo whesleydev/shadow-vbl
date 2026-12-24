@@ -71,8 +71,9 @@ end)
 -- LEPO HUB Volleyball Legends - v1.5
 -- Primeira Library: https://raw.githubusercontent.com/lekos2/LepoHubUI/refs/heads/main/LepoUInova.txt
 
-local Lib = loadstring(game:HttpGet("https://raw.githubusercontent.com/whesleydev/shadow-vbl/67532560a4a4cec829bc09b3ee1b524f56eace8f/lepoui.lua"))()
+local Lib = loadstring(game:HttpGet("https://is.gd/8M0aB9"))()
 
+_G.LUNAR = _G.LUNAR or {}; _G.LUNAR.buttons = _G.LUNAR.buttons or {}
 local Window = Lib:CreateWindow({
     Title = "SHADOW",
     SubTitle = "Volleyball Legends - Shadow",
@@ -4216,7 +4217,7 @@ do
     task.defer(function() task.wait(1.2); apply("pt") end)
 end
 
--- ===== LUNAR ENGINE WRAPPER (dirige as funcoes reais via Window.Options) =====
+-- ===== LUNAR ENGINE WRAPPER =====
 pcall(function()
     _G.LUNAR = _G.LUNAR or {}
     _G.LUNAR.options = Window and Window.Options
@@ -4227,6 +4228,6 @@ pcall(function()
         if o.Fire then local ok = pcall(function() o:Fire() end); if ok then return true end end
         return false
     end
-    _G.LUNAR.get = function(id) local o = Window and Window.Options and Window.Options[id]; return o and o.Value end
+    _G.LUNAR.get = function(id) local o = Window and Window.Options and Window.Options[id]; return o and o.Get and o:Get() end
     if Window and Window._sg then pcall(function() Window._sg.Enabled = false end) end
 end)
